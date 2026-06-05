@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Особливе питання 💕</title>
+    <style>
+        /* === RESET І БАЗОВІ СТИЛІ === */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        /* === ГОЛОВНИЙ КОНТЕЙНЕР === */
+        #app {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: opacity 0.5s ease;
+        }
+
+        /* === СЦЕНА 1: САКУРА === */
+        .scene-1 {
+            background: linear-gradient(160deg, #ffd6e7 0%, #ffb3c6 30%, #ffc8a2 70%, #ffd6b0 100%);
+        }
+
+        /* === СЦЕНА 2: КОСМОС === */
+        .scene-2 {
+            background: linear-gradient(160deg, #1a0533 0%, #2d1b69 40%, #0d1b4b 70%, #060d2e 100%);
+        }
+
+        /* === ФІНАЛЬНИЙ ЕКРАН === */
+        .scene-final {
+            background: linear-gradient(160deg, #1a0533 0%, #8b1a5a 40%, #ff6b9d 75%, #ffd6e7 100%);
+        }
+
+        /* === КОНТЕНТ ПИТАННЯ === */
+        .question-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        /* === ТЕКСТ ПИТАННЯ === */
+        .question-text {
+            font-size: clamp(20px, 5vw, 28px);
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.4;
+            letter-spacing: 0.3px;
+        }
+
+        .scene-1 .question-text {
+            color: #8b1a4a;
+            text-shadow: 0 2px 8px rgba(255, 150, 170, 0.4);
+        }
+
+        .scene-2 .question-text {
+            color: #e0d4ff;
+            text-shadow: 0 2px 12px rgba(180, 130, 255, 0.5);
+        }
+
+        /* === КОНТЕЙНЕР ПЕРСОНАЖА === */
+        .character-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* === АНІМАЦІЯ ДИХАННЯ КОТИКА === */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1.0); }
+            50%       { transform: scale(1.05); }
+        }
+
+        .cat-character {
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        /* === АНІМАЦІЯ ПЛАВАННЯ КРОЛИКА === */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-12px); }
+        }
+
+        .rabbit-character {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* === ЗІНИЦІ — плавний перехід при русі === */
+        .pupil {
+            transition: transform 0.15s ease-out;
+        }
+
+        /* === КНОПКИ — базові стилі === */
+        .btn {
+            padding: 14px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            outline: none;
+            /* Прибираємо браузерний highlight на тач — важливо для механіки тікання */
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            letter-spacing: 0.5px;
+        }
+
+        /* === "ТАК" — Q1 (рожевий) === */
+        .btn-yes-1 {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-yes-1:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-yes-1:active { transform: scale(0.97); }
+
+        /* === "НІ" — Q1 (тікає, фіксована позиція) === */
+        .btn-no-running {
+            background: linear-gradient(135deg, #b0b0b0, #c8c8c8);
+            color: #555;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            /* position:fixed встановлюється через JS при ініціалізації */
+            position: fixed;
+            z-index: 100;
+            /* Плавне переміщення при "втечі" */
+            transition: left 0.3s ease, top 0.3s ease;
+        }
+
+        /* === "ТАК" — Q2 (блакитний) === */
+        .btn-yes-2 {
+            background: linear-gradient(135deg, #6bc5ff, #4a9eff);
+            color: white;
+            box-shadow: 0 4px 20px rgba(74, 158, 255, 0.4);
+        }
+
+        .btn-yes-2:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(74, 158, 255, 0.6);
+        }
+
+        .btn-yes-2:active { transform: scale(0.97); }
+
+        /* === "НІ" — Q2 (locked, виглядає звичайно) === */
+        .btn-no-locked {
+            background: linear-gradient(135deg, #8a7aaa, #a090c0);
+            color: #ddd;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        /* === АНІМАЦІЯ ТРЯСКИ (locked кнопка) === */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0); }
+            15%       { transform: translateX(-8px) rotate(-2deg); }
+            30%       { transform: translateX(8px) rotate(2deg); }
+            45%       { transform: translateX(-6px) rotate(-1deg); }
+            60%       { transform: translateX(6px) rotate(1deg); }
+            75%       { transform: translateX(-3px); }
+            90%       { transform: translateX(3px); }
+        }
+
+        .btn-no-locked.shaking {
+            animation: shake 0.5s ease;
+        }
+
+        /* === ТУЛТІП "НЕ ВИЙДЕ" === */
+        .no-tooltip {
+            position: absolute;
+            top: -44px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .no-tooltip.visible {
+            opacity: 1;
+        }
+
+        /* === ПЕЛЮСТКИ САКУРИ === */
+        .petal {
+            position: absolute;
+            width: 12px;
+            height: 14px;
+            border-radius: 50% 0 50% 0;
+            background: linear-gradient(135deg, #ffb7c5, #ff8fab);
+            opacity: 0.85;
+            top: -20px;
+            animation: petalFall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes petalFall {
+            0%   { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.9; }
+            25%  { transform: translateY(25vh) rotate(90deg) translateX(30px); }
+            50%  { transform: translateY(50vh) rotate(180deg) translateX(-20px); }
+            75%  { transform: translateY(75vh) rotate(270deg) translateX(25px); }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0.2; }
+        }
+
+        /* === ЗІРКИ === */
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            animation: twinkle ease-in-out infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50%       { opacity: 1;   transform: scale(1.3); }
+        }
+
+        /* === ПЛАНЕТА (Q2, правий нижній кут) === */
+        .planet {
+            position: absolute;
+            bottom: 28px;
+            right: 28px;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #9b7fce, #4a2d8a);
+            box-shadow: 0 0 22px rgba(155, 127, 206, 0.45),
+                        inset -10px -5px 20px rgba(0, 0, 0, 0.4);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Кільце планети */
+        .planet::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -22%;
+            width: 144%;
+            height: 32%;
+            transform: translateY(-50%) rotate(-15deg);
+            border: 3px solid rgba(180, 150, 255, 0.35);
+            border-radius: 50%;
+        }
+
+        /* === ГІЛКИ САКУРИ (лівий нижній кут) === */
+        .branch {
+            position: absolute;
+            bottom: 0;
+            left: -20px;
+            width: 160px;
+            height: 210px;
+            z-index: 2;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        /* === КОНТЕЙНЕР КНОПОК === */
+        .buttons-container {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 60px;
+            width: 100%;
+        }
+
+        /* === ФІНАЛЬНИЙ ЕКРАН === */
+        .final-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            z-index: 10;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .final-title {
+            font-size: clamp(28px, 7vw, 42px);
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 3px 15px rgba(255, 100, 150, 0.5);
+        }
+
+        .final-subtitle {
+            font-size: clamp(16px, 4vw, 22px);
+            color: rgba(255, 255, 255, 0.88);
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+            padding: 14px 36px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 107, 157, 0.5);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 107, 157, 0.7);
+        }
+
+        /* === СЕРДЕНЬКА НА ФІНАЛЬНОМУ ЕКРАНІ === */
+        .heart {
+            position: absolute;
+            animation: floatHeart ease-in-out forwards;
+            z-index: 5;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes floatHeart {
+            0%   { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.9; }
+            80%  { opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(0.4) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+    // ============================================================
+    // ДАНІ ПИТАНЬ — щоб додати Q3-Q10, просто додай об'єкт сюди
+    // ============================================================
+    const questions = [
+        {
+            id: 1,
+            text: 'Чи ти найкрасивіша у світі?',
+            scene: 'scene-1',
+            noType: 'running',   // кнопка "Ні" тікає
+            yesClass: 'btn-yes-1',
+            noClass: 'btn-no-running',
+        },
+        {
+            id: 2,
+            text: 'Чи я найкращий хлопець у Всесвіті?',
+            scene: 'scene-2',
+            noType: 'locked',    // кнопка "Ні" трясеться, але не діє
+            yesClass: 'btn-yes-2',
+            noClass: 'btn-no-locked',
+        }
+    ];
+
+    // ============================================================
+    // ГЛОБАЛЬНИЙ СТАН
+    // ============================================================
+    let currentIndex = 0;
+
+    // Масив {pupil, eye, maxOffset} для поточного питання
+    let eyeElements = [];
+
+    // Посилання на тікаючу кнопку (тільки для Q1)
+    let runningBtnEl = null;
+
+    // Таймер приховання тултіпу "Не вийде"
+    let tooltipTimer = null;
+
+    // ============================================================
+    // РЕНДЕРИНГ ПИТАННЯ
+    // ============================================================
+    function renderQuestion(index) {
+        const app = document.getElementById('app');
+        const q = questions[index];
+
+        // Скидаємо попередній стан
+        eyeElements = [];
+        runningBtnEl = null;
+        document.removeEventListener('mousemove', onGlobalMouseMove);
+        document.removeEventListener('touchmove', onGlobalTouchMove);
+
+        app.className = q.scene;
+
+        app.innerHTML =
+            buildSceneDecorations(q) +
+            `<div class="question-content" id="qContent">
+                <p class="question-text">${q.text}</p>
+                <div class="character-container" id="charContainer">
+                    ${q.id === 1 ? createCatSVG() : createRabbitSVG()}
+                </div>
+                <div class="buttons-container" id="btnContainer">
+                    <button class="btn ${q.yesClass}" id="btnYes">Так 💕</button>
+                    <button class="btn ${q.noClass}" id="btnNo">Ні</button>
+                </div>
+            </div>`;
+
+        // Невелика затримка — чекаємо поки DOM відмалюється,
+        // щоб getBoundingClientRect() повертав правильні координати
+        requestAnimationFrame(() => {
+            setupEyeTracking();
+
+            const btnNo  = document.getElementById('btnNo');
+            const btnYes = document.getElementById('btnYes');
+
+            if (q.noType === 'running') {
+                initRunningButton(btnNo, btnYes);
+            } else {
+                initLockedButton(btnNo);
+            }
+
+            btnYes.addEventListener('click', () => handleYesClick(index));
+            // touchend замість touchstart, щоб не конфліктувати з scroll
+            btnYes.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                handleYesClick(index);
+            }, { passive: false });
+        });
+    }
+
+    // ============================================================
+    // ДЕКОРАЦІЇ СЦЕНИ
+    // ============================================================
+    function buildSceneDecorations(q) {
+        if (q.id === 1) {
+            // 7 пелюсток з різними позиціями, затримками і тривалостями
+            const cfg = [
+                { l: 7,  d: 0.0, dur: 7.0 },
+                { l: 19, d: 1.5, dur: 9.2 },
+                { l: 34, d: 0.8, dur: 8.1 },
+                { l: 52, d: 2.2, dur: 6.7 },
+                { l: 67, d: 0.3, dur: 10.0 },
+                { l: 81, d: 1.8, dur: 7.6 },
+                { l: 94, d: 0.6, dur: 8.8 },
+            ];
+            const petals = cfg.map(p =>
+                `<div class="petal" style="left:${p.l}%;animation-delay:${p.d}s;animation-duration:${p.dur}s"></div>`
+            ).join('');
+
+            // SVG гілки дерева (лівий нижній кут)
+            const branch = `
+                <svg class="branch" viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 210 Q35 155 55 105 Q72 62 94 32"
+                          stroke="#8b4a6b" stroke-width="9" fill="none" stroke-linecap="round"/>
+                    <path d="M55 105 Q82 85 115 74"
+                          stroke="#8b4a6b" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                    <path d="M72 68 Q88 48 104 38"
+                          stroke="#8b4a6b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                    <path d="M33 148 Q58 136 80 130"
+                          stroke="#8b4a6b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>`;
+
+            return petals + branch;
+        }
+
+        if (q.id === 2) {
+            // 50 зірок з випадковими розмірами, позиціями і анімацією
+            let stars = '';
+            for (let i = 0; i < 50; i++) {
+                const size = (Math.random() * 2.5 + 1).toFixed(1);
+                const left = (Math.random() * 98 + 1).toFixed(1);
+                const top  = (Math.random() * 95 + 1).toFixed(1);
+                const dly  = (Math.random() * 4).toFixed(2);
+                const dur  = (Math.random() * 2.5 + 2).toFixed(2);
+                stars += `<div class="star" style="width:${size}px;height:${size}px;left:${left}%;top:${top}%;animation-delay:${dly}s;animation-duration:${dur}s"></div>`;
+            }
+            return stars + '<div class="planet"></div>';
+        }
+
+        return '';
+    }
+
+    // ============================================================
+    // SVG КОТИКА (Q1)
+    // ============================================================
+    function createCatSVG() {
+        return `
+        <svg class="cat-character" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Тіло -->
+            <ellipse cx="100" cy="148" rx="52" ry="40" fill="#ffb3c6"/>
+            <!-- Голова -->
+            <circle cx="100" cy="95" r="55" fill="#ffb3c6"/>
+            <!-- Вушка -->
+            <polygon points="55,55 44,14 78,45" fill="#ffb3c6"/>
+            <polygon points="145,55 156,14 122,45" fill="#ffb3c6"/>
+            <polygon points="57,52 49,22 76,46" fill="#ff8fab"/>
+            <polygon points="143,52 151,22 124,46" fill="#ff8fab"/>
+            <!-- Рум'янець -->
+            <ellipse cx="71" cy="109" rx="14" ry="9" fill="#ff8fab" opacity="0.55"/>
+            <ellipse cx="129" cy="109" rx="14" ry="9" fill="#ff8fab" opacity="0.55"/>
+            <!-- Ліве oko (r=16) -->
+            <circle class="eye" id="eye-left" cx="82" cy="88" r="16" fill="white"/>
+            <circle cx="82" cy="88" r="10" fill="#7b4a9e"/>
+            <circle class="pupil" id="pupil-left" cx="82" cy="88" r="6" fill="#1a0a2e"/>
+            <circle cx="85" cy="84" r="3" fill="white" opacity="0.8"/>
+            <!-- Праве oko (r=16) -->
+            <circle class="eye" id="eye-right" cx="118" cy="88" r="16" fill="white"/>
+            <circle cx="118" cy="88" r="10" fill="#7b4a9e"/>
+            <circle class="pupil" id="pupil-right" cx="118" cy="88" r="6" fill="#1a0a2e"/>
+            <circle cx="121" cy="84" r="3" fill="white" opacity="0.8"/>
+            <!-- Носик -->
+            <ellipse cx="100" cy="104" rx="5" ry="3.5" fill="#ff6b9d"/>
+            <!-- Рот (нейтральний, змінюється на усмішку при "Так") -->
+            <path id="catMouth" d="M93 111 Q100 116 107 111"
+                  stroke="#ff6b9d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Вуса -->
+            <line x1="58" y1="103" x2="87" y2="107" stroke="#c97fa8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="58" y1="110" x2="87" y2="109" stroke="#c97fa8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="113" y1="107" x2="142" y2="103" stroke="#c97fa8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="113" y1="109" x2="142" y2="110" stroke="#c97fa8" stroke-width="1.5" opacity="0.6"/>
+            <!-- Бант -->
+            <polygon points="100,41 79,25 100,36" fill="#ff6b9d"/>
+            <polygon points="100,41 121,25 100,36" fill="#ff6b9d"/>
+            <polygon points="79,25 100,36 84,17" fill="#ff8fab"/>
+            <polygon points="121,25 100,36 116,17" fill="#ff8fab"/>
+            <circle cx="100" cy="35" r="7" fill="#ff4081"/>
+            <!-- Хвіст -->
+            <path d="M148 162 Q176 155 171 176 Q166 191 150 183"
+                  stroke="#ffb3c6" stroke-width="12" fill="none" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // SVG КРОЛИКА-КОСМОНАВТА (Q2)
+    // ============================================================
+    function createRabbitSVG() {
+        return `
+        <svg class="rabbit-character" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Тіло -->
+            <ellipse cx="100" cy="150" rx="46" ry="38" fill="#a8d8f0"/>
+            <ellipse cx="100" cy="150" rx="43" ry="35" fill="none"
+                     stroke="#7ac0e8" stroke-width="2" opacity="0.7"/>
+            <!-- Голова -->
+            <circle cx="100" cy="93" r="50" fill="#a8d8f0"/>
+            <!-- Скло шолома -->
+            <circle cx="100" cy="93" r="47" fill="rgba(190,235,255,0.1)"
+                    stroke="#7ac0e8" stroke-width="2.5"/>
+            <!-- Вушка -->
+            <ellipse cx="73" cy="40" rx="12" ry="28" fill="#a8d8f0"
+                     transform="rotate(-10 73 40)"/>
+            <ellipse cx="127" cy="40" rx="12" ry="28" fill="#a8d8f0"
+                     transform="rotate(10 127 40)"/>
+            <ellipse cx="73" cy="40" rx="7" ry="21" fill="#c8eaff" opacity="0.65"
+                     transform="rotate(-10 73 40)"/>
+            <ellipse cx="127" cy="40" rx="7" ry="21" fill="#c8eaff" opacity="0.65"
+                     transform="rotate(10 127 40)"/>
+            <!-- Рум'янець -->
+            <ellipse cx="74" cy="106" rx="12" ry="8" fill="#89c4e1" opacity="0.45"/>
+            <ellipse cx="126" cy="106" rx="12" ry="8" fill="#89c4e1" opacity="0.45"/>
+            <!-- Ліве oko (r=15) -->
+            <circle class="eye" id="eye-left" cx="84" cy="87" r="15" fill="white"/>
+            <circle cx="84" cy="87" r="9" fill="#2a6fa8"/>
+            <circle class="pupil" id="pupil-left" cx="84" cy="87" r="5.5" fill="#0d1b2e"/>
+            <circle cx="87" cy="83" r="2.5" fill="white" opacity="0.8"/>
+            <!-- Праве oko (r=15) -->
+            <circle class="eye" id="eye-right" cx="116" cy="87" r="15" fill="white"/>
+            <circle cx="116" cy="87" r="9" fill="#2a6fa8"/>
+            <circle class="pupil" id="pupil-right" cx="116" cy="87" r="5.5" fill="#0d1b2e"/>
+            <circle cx="119" cy="83" r="2.5" fill="white" opacity="0.8"/>
+            <!-- Носик -->
+            <ellipse cx="100" cy="101" rx="4.5" ry="3" fill="#7ac0e8"/>
+            <!-- Рот -->
+            <path d="M93 108 Q100 114 107 108"
+                  stroke="#5aa8d0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Зірочка в правій лапці -->
+            <g transform="translate(138 150) rotate(15)">
+                <polygon points="0,-11 2.5,-4 10,-4 4.5,1.5 6.5,9 0,4.5 -6.5,9 -4.5,1.5 -10,-4 -2.5,-4"
+                         fill="#ffe566"/>
+            </g>
+            <!-- Деталі скафандра -->
+            <path d="M66 137 Q100 129 134 137" stroke="#7ac0e8" stroke-width="2.5" fill="none"/>
+            <path d="M76 150 L76 166 Q100 172 124 166 L124 150"
+                  stroke="#7ac0e8" stroke-width="2" fill="none"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // ВІДСТЕЖЕННЯ ОЧЕЙ ЗА МИШКОЮ / ПАЛЬЦЕМ
+    // ============================================================
+    function setupEyeTracking() {
+        const leftPupil  = document.getElementById('pupil-left');
+        const rightPupil = document.getElementById('pupil-right');
+        const leftEye    = document.getElementById('eye-left');
+        const rightEye   = document.getElementById('eye-right');
+
+        if (!leftPupil || !rightPupil) return;
+
+        // maxOffset = 30% від радіуса ока (Q1: r=16 → 4.8, Q2: r=15 → 4.5)
+        eyeElements = [
+            { pupil: leftPupil,  eye: leftEye,  maxOffset: 4.8 },
+            { pupil: rightPupil, eye: rightEye, maxOffset: 4.5 },
+        ];
+
+        document.addEventListener('mousemove', onGlobalMouseMove);
+        document.addEventListener('touchmove', onGlobalTouchMove, { passive: true });
+    }
+
+    function updateEyes(clientX, clientY) {
+        eyeElements.forEach(({ pupil, eye, maxOffset }) => {
+            const r = eye.getBoundingClientRect();
+            const cx = r.left + r.width  / 2;
+            const cy = r.top  + r.height / 2;
+
+            const dx   = clientX - cx;
+            const dy   = clientY - cy;
+            const dist = Math.hypot(dx, dy);
+
+            // Зіниця рухається в бік курсора, але не більше maxOffset
+            const factor  = dist > 0 ? Math.min(dist * 0.15, maxOffset) / dist : 0;
+            const offsetX = dx * factor;
+            const offsetY = dy * factor;
+
+            pupil.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        });
+    }
+
+    function onGlobalMouseMove(e) {
+        updateEyes(e.clientX, e.clientY);
+        // Гібрид Б: перевіряємо чи миша наближається до тікаючої кнопки
+        if (runningBtnEl) checkProximity(e.clientX, e.clientY);
+    }
+
+    function onGlobalTouchMove(e) {
+        if (e.touches.length > 0) {
+            const t = e.touches[0];
+            updateEyes(t.clientX, t.clientY);
+            // Гібрид Б: перевіряємо відстань пальця до тікаючої кнопки
+            if (runningBtnEl) checkProximity(t.clientX, t.clientY);
+        }
+    }
+
+    // ============================================================
+    // ТІКАЮЧА КНОПКА "НІ" (Q1)
+    // Гібрид Б + А:
+    //   Б — touchmove/mousemove перевіряє відстань, тікає до торкання
+    //   А — touchstart як fallback якщо палець потрапив без руху
+    // ============================================================
+    function initRunningButton(btn, btnYes) {
+        runningBtnEl = btn;
+
+        // Початкова позиція — праворуч від кнопки "Так"
+        const yesRect = btnYes.getBoundingClientRect();
+        btn.style.left = (yesRect.right + 20) + 'px';
+        btn.style.top  = yesRect.top + 'px';
+
+        // Гібрид А: touchstart як fallback — preventDefault скасовує click
+        btn.addEventListener('touchstart', (e) => {
+            e.preventDefault();   // скасовуємо click і браузерний highlight
+            runButtonAway(btn);
+        }, { passive: false });
+
+        // Десктоп: mouseenter — моментальна реакція
+        btn.addEventListener('mouseenter', () => runButtonAway(btn));
+    }
+
+    // Гібрид Б: спрацьовує з onGlobalMouseMove / onGlobalTouchMove
+    function checkProximity(clientX, clientY) {
+        const r    = runningBtnEl.getBoundingClientRect();
+        const bcx  = r.left + r.width  / 2;
+        const bcy  = r.top  + r.height / 2;
+        const dist = Math.hypot(clientX - bcx, clientY - bcy);
+        if (dist < 88) runButtonAway(runningBtnEl);  // поріг 88px
+    }
+
+    function runButtonAway(btn) {
+        const pos = getSafePosition(btn);
+        btn.style.left = pos.x + 'px';
+        btn.style.top  = pos.y + 'px';
+    }
+
+    // Повертає випадкову позицію в межах viewport, за межами "захисної зони"
+    // (центральна частина екрана де знаходиться персонаж і текст питання)
+    function getSafePosition(btn) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const bw = btn.offsetWidth  || 80;
+        const bh = btn.offsetHeight || 50;
+
+        // Захисна зона — центр екрана (15–85% ширини, 10–75% висоти)
+        const zx1 = vw * 0.15;
+        const zx2 = vw * 0.85;
+        const zy1 = vh * 0.10;
+        const zy2 = vh * 0.75;
+
+        let x, y, tries = 0;
+        do {
+            x = Math.random() * (vw - bw - 20) + 10;
+            y = Math.random() * (vh - bh - 20) + 10;
+            tries++;
+            if (tries > 12) {
+                // Якщо не знайшли за 12 спроб — безпечні кути
+                const corners = [
+                    { x: 10,          y: 10 },
+                    { x: vw - bw - 10, y: 10 },
+                    { x: 10,          y: vh - bh - 10 },
+                    { x: vw - bw - 10, y: vh - bh - 10 },
+                ];
+                return corners[Math.floor(Math.random() * corners.length)];
+            }
+        } while (x > zx1 - bw && x < zx2 && y > zy1 - bh && y < zy2);
+
+        return { x, y };
+    }
+
+    // ============================================================
+    // LOCKED КНОПКА "НІ" (Q2)
+    // ============================================================
+    function initLockedButton(btn) {
+        // Додаємо тултіп всередину кнопки
+        const tooltip = document.createElement('div');
+        tooltip.className = 'no-tooltip';
+        tooltip.textContent = 'Не вийде! 😉';
+        btn.appendChild(tooltip);
+
+        const onTrigger = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            // Якщо вже трясеться — не запускаємо ще раз
+            if (btn.classList.contains('shaking')) return;
+
+            btn.classList.add('shaking');
+            tooltip.classList.add('visible');
+
+            if (tooltipTimer) clearTimeout(tooltipTimer);
+            tooltipTimer = setTimeout(() => {
+                tooltip.classList.remove('visible');
+                btn.classList.remove('shaking');
+            }, 900);
+        };
+
+        btn.addEventListener('click', onTrigger);
+        btn.addEventListener('touchstart', onTrigger, { passive: false });
+    }
+
+    // ============================================================
+    // ОБРОБНИК КНОПКИ "ТАК"
+    // ============================================================
+    function handleYesClick(index) {
+        const character = document.getElementById('character');
+
+        if (index === 0) {
+            // Котик усміхається — змінюємо шлях рота
+            const mouth = document.getElementById('catMouth');
+            if (mouth) mouth.setAttribute('d', 'M88 110 Q100 122 112 110');
+            // Зупиняємо анімацію дихання
+            if (character) character.style.animation = 'none';
+        } else {
+            // Кролик підморгує — сплющуємо ліве oko
+            const lEye   = document.getElementById('eye-left');
+            const lPupil = document.getElementById('pupil-left');
+            if (lEye) {
+                lEye.setAttribute('ry', '2');
+                lEye.setAttribute('cy', '89');
+            }
+            if (lPupil) lPupil.style.display = 'none';
+        }
+
+        // Затримка 800мс щоб гравець побачив реакцію, потім перехід
+        setTimeout(() => nextQuestion(index), 800);
+    }
+
+    // ============================================================
+    // ПЕРЕХІД МІЖ ПИТАННЯМИ (fade out → fade in)
+    // ============================================================
+    function nextQuestion(fromIndex) {
+        const app = document.getElementById('app');
+
+        // Прибираємо глобальні слухачі
+        document.removeEventListener('mousemove', onGlobalMouseMove);
+        document.removeEventListener('touchmove', onGlobalTouchMove);
+        runningBtnEl = null;
+
+        // Fade out
+        app.style.opacity = '0';
+
+        setTimeout(() => {
+            if (fromIndex + 1 < questions.length) {
+                currentIndex = fromIndex + 1;
+                renderQuestion(currentIndex);
+            } else {
+                showFinalScreen();
+            }
+            // Fade in
+            app.style.opacity = '1';
+        }, 500);
+    }
+
+    // ============================================================
+    // ФІНАЛЬНИЙ ЕКРАН
+    // ============================================================
+    function showFinalScreen() {
+        const app = document.getElementById('app');
+        app.className = 'scene-final';
+
+        // Генеруємо 14 серденьок з різними позиціями і затримками
+        let hearts = '';
+        for (let i = 0; i < 14; i++) {
+            const left = (Math.random() * 88 + 5).toFixed(1);
+            const dly  = (Math.random() * 6).toFixed(2);
+            const dur  = (Math.random() * 4 + 6).toFixed(2);
+            const size = (Math.random() * 16 + 18).toFixed(0);
+            hearts += `<div class="heart" style="left:${left}%;bottom:-5%;font-size:${size}px;animation-delay:${dly}s;animation-duration:${dur}s">💕</div>`;
+        }
+
+        app.innerHTML = hearts + `
+            <div class="final-content">
+                <div style="font-size:60px;line-height:1">🎉</div>
+                <h1 class="final-title">Демо завершено!</h1>
+                <p class="final-subtitle">Тут буде ще 8 питань.<br>Скоро&hellip;</p>
+                <button class="btn btn-restart" id="btnRestart">Почати знову 💕</button>
+            </div>`;
+
+        const btnR = document.getElementById('btnRestart');
+        btnR.addEventListener('click', restartQuest);
+        btnR.addEventListener('touchend', (e) => { e.preventDefault(); restartQuest(); }, { passive: false });
+    }
+
+    // ============================================================
+    // РЕСТАРТ КВЕСТУ
+    // ============================================================
+    function restartQuest() {
+        const app = document.getElementById('app');
+        app.style.opacity = '0';
+        setTimeout(() => {
+            currentIndex = 0;
+            renderQuestion(0);
+            app.style.opacity = '1';
+        }, 350);
+    }
+
+    // ============================================================
+    // СТАРТ — рендеримо перше питання
+    // ============================================================
+    renderQuestion(0);
+</script>
+</body>
+</html>
