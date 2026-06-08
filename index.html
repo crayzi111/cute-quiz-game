@@ -41,10 +41,58 @@
             background: linear-gradient(160deg, #1a0533 0%, #2d1b69 40%, #0d1b4b 70%, #060d2e 100%);
         }
 
-        /* === ФІНАЛЬНИЙ ЕКРАН === */
-        .scene-final {
-            background: linear-gradient(160deg, #1a0533 0%, #8b1a5a 40%, #ff6b9d 75%, #ffd6e7 100%);
+        /* === СЦЕНИ 3-10 та ФІНАЛ === */
+        .scene-3  { background: linear-gradient(160deg, #a8e6a3 0%, #6dbf67 40%, #4caf50 70%, #388e3c 100%); }
+        .scene-4  { background: linear-gradient(160deg, #3b0000 0%, #6b1a1a 40%, #8b2020 70%, #4a0000 100%); }
+        .scene-5  { background: linear-gradient(160deg, #f5e6c8 0%, #ede0b5 40%, #e8d5a0 70%, #dfc88a 100%); }
+        .scene-6  { background: linear-gradient(160deg, #b3d9f0 0%, #90c4e8 40%, #6dafd8 70%, #4a9ac8 100%); }
+        .scene-7  { background: linear-gradient(160deg, #ff6ec7 0%, #c44dba 40%, #8b2fa8 70%, #5a1a8a 100%); }
+        .scene-8  { background: linear-gradient(160deg, #0d0020 0%, #1a0040 40%, #2d0060 70%, #1a0035 100%); }
+        .scene-9  { background: linear-gradient(160deg, #f0e6d3 0%, #e8d5b8 40%, #d4b896 70%, #c4a07a 100%); }
+        .scene-10 { background: linear-gradient(160deg, #050818 0%, #0d1a3a 40%, #1a2855 70%, #0a1228 100%); }
+        .scene-final { background: linear-gradient(160deg, #1a0533 0%, #5a0a6b 35%, #8b1a5a 65%, #c44d8a 100%); }
+
+        /* === КОЛЬОРИ ТЕКСТУ НОВИХ СЦЕН === */
+        .scene-3  .question-text { color: #1a4a1a; text-shadow: 0 2px 8px rgba(100,200,80,0.3); }
+        .scene-4  .question-text { color: #ffd700; text-shadow: 0 2px 12px rgba(255,200,0,0.5); }
+        .scene-5  .question-text { color: #8b4a1a; text-shadow: 0 2px 8px rgba(180,120,50,0.3); }
+        .scene-6  .question-text { color: #1a3a5a; text-shadow: 0 2px 8px rgba(80,140,200,0.3); }
+        .scene-7  .question-text { color: #fff0fb; text-shadow: 0 2px 12px rgba(255,100,200,0.5); }
+        .scene-8  .question-text { color: #e8d4ff; text-shadow: 0 2px 12px rgba(180,120,255,0.6); }
+        .scene-9  .question-text { color: #5a3a1a; text-shadow: 0 2px 8px rgba(150,100,50,0.3); }
+        .scene-10 .question-text { color: #e8f4ff; text-shadow: 0 2px 12px rgba(150,200,255,0.5); }
+
+        /* === АНІМАЦІЇ НОВИХ ПЕРСОНАЖІВ === */
+        @keyframes headWobble { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(-4deg)} 75%{transform:rotate(4deg)} }
+        @keyframes sway       { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+        @keyframes nodHead    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+        @keyframes lickTongue { 0%,85%,100%{opacity:0;transform:translateY(0)} 90%{opacity:1;transform:translateY(4px)} 95%{opacity:1;transform:translateY(6px)} }
+        @keyframes earWiggle  { 0%,100%{transform:rotate(0deg)} 30%{transform:rotate(-6deg)} 70%{transform:rotate(6deg)} }
+        @keyframes pandaMouth { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(0.6)} }
+        @keyframes sleepZzz   { 0%,100%{opacity:0;transform:translateY(0) scale(0.7)} 30%{opacity:1;transform:translateY(-8px) scale(1)} 70%{opacity:1;transform:translateY(-16px) scale(1.1)} 90%{opacity:0.3;transform:translateY(-22px) scale(1.2)} }
+        .char-headwobble { animation: headWobble 2.5s ease-in-out infinite; }
+        .char-sway       { animation: sway 2s ease-in-out infinite; }
+        .char-nod        { animation: nodHead 3s ease-in-out infinite; }
+        .char-float      { animation: float 3s ease-in-out infinite; }
+        .char-panda      { animation: sway 3s ease-in-out infinite; }
+
+        /* === АНІМАЦІЇ ФОНОВИХ ЕЛЕМЕНТІВ === */
+        @keyframes butterflyFly {
+            0%  {transform:translate(0,0) rotate(0deg) scaleX(1)}
+            20% {transform:translate(30px,-20px) rotate(10deg) scaleX(-1)}
+            40% {transform:translate(-20px,-40px) rotate(-8deg) scaleX(1)}
+            60% {transform:translate(40px,-25px) rotate(12deg) scaleX(-1)}
+            80% {transform:translate(-10px,-10px) rotate(-5deg) scaleX(1)}
+            100%{transform:translate(0,0) rotate(0deg) scaleX(1)}
         }
+        @keyframes spotlightSway { 0%,100%{transform-origin:top center;transform:rotate(-8deg)} 50%{transform-origin:top center;transform:rotate(8deg)} }
+        @keyframes steamRise { 0%{transform:translateY(0) scaleX(1);opacity:0.6} 50%{transform:translateY(-30px) scaleX(1.3);opacity:0.4} 100%{transform:translateY(-60px) scaleX(0.8);opacity:0} }
+        @keyframes heartRise { 0%{transform:translateY(0) scale(1);opacity:0.9} 80%{opacity:0.5} 100%{transform:translateY(-105vh) scale(0.6);opacity:0} }
+        @keyframes noteFly   { 0%{transform:translateY(0) rotate(0deg);opacity:0.85} 100%{transform:translateY(-100vh) rotate(20deg);opacity:0} }
+        @keyframes fireworkBurst { 0%{transform:scale(0);opacity:1} 60%{transform:scale(1);opacity:0.8} 100%{transform:scale(1.5);opacity:0} }
+        .firework { position:absolute; border-radius:50%; pointer-events:none; z-index:3; animation:fireworkBurst ease-out infinite; }
+        .bg-heart { position:absolute; pointer-events:none; z-index:2; user-select:none; animation:heartRise linear infinite; }
+        .bg-note  { position:absolute; pointer-events:none; z-index:2; user-select:none; animation:noteFly linear infinite; }
 
         /* === КОНТЕНТ ПИТАННЯ === */
         .question-content {
@@ -169,6 +217,78 @@
         }
 
         .btn-yes-2:active { transform: scale(0.97); }
+
+        /* === "ТАК" — Q3 (смарагдово-зелений) === */
+        .btn-yes-3 {
+            background: linear-gradient(135deg, #66bb6a, #43a047);
+            color: white;
+            box-shadow: 0 4px 20px rgba(67, 160, 71, 0.4);
+        }
+        .btn-yes-3:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px rgba(67,160,71,0.6); }
+        .btn-yes-3:active { transform: scale(0.97); }
+
+        /* === "ТАК" — Q4 (золотисто-бурштиновий) === */
+        .btn-yes-4 {
+            background: linear-gradient(135deg, #ffca28, #ff8f00);
+            color: #3a2000;
+            box-shadow: 0 4px 20px rgba(255, 143, 0, 0.5);
+        }
+        .btn-yes-4:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px rgba(255,143,0,0.7); }
+        .btn-yes-4:active { transform: scale(0.97); }
+
+        /* === "ТАК" — Q5 (теплий помаранчевий) === */
+        .btn-yes-5 {
+            background: linear-gradient(135deg, #ffb74d, #ef6c00);
+            color: white;
+            box-shadow: 0 4px 20px rgba(239, 108, 0, 0.4);
+        }
+        .btn-yes-5:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px rgba(239,108,0,0.6); }
+        .btn-yes-5:active { transform: scale(0.97); }
+
+        /* === "ТАК" — Q6 (небесно-блакитний) === */
+        .btn-yes-6 {
+            background: linear-gradient(135deg, #64b5f6, #1565c0);
+            color: white;
+            box-shadow: 0 4px 20px rgba(21, 101, 192, 0.4);
+        }
+        .btn-yes-6:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px rgba(21,101,192,0.6); }
+        .btn-yes-6:active { transform: scale(0.97); }
+
+        /* === "ТАК" — Q7 (яскраво-рожевий) === */
+        .btn-yes-7 {
+            background: linear-gradient(135deg, #f48fb1, #c2185b);
+            color: white;
+            box-shadow: 0 4px 20px rgba(194, 24, 91, 0.4);
+        }
+        .btn-yes-7:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px rgba(194,24,91,0.6); }
+        .btn-yes-7:active { transform: scale(0.97); }
+
+        /* === "ТАК" — Q8 (лавандово-фіолетовий) === */
+        .btn-yes-8 {
+            background: linear-gradient(135deg, #ce93d8, #6a1b9a);
+            color: white;
+            box-shadow: 0 4px 20px rgba(106, 27, 154, 0.5);
+        }
+        .btn-yes-8:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px rgba(106,27,154,0.7); }
+        .btn-yes-8:active { transform: scale(0.97); }
+
+        /* === "ТАК" — Q9 (медово-золотий) === */
+        .btn-yes-9 {
+            background: linear-gradient(135deg, #ffd54f, #e65100);
+            color: white;
+            box-shadow: 0 4px 20px rgba(230, 81, 0, 0.4);
+        }
+        .btn-yes-9:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px rgba(230,81,0,0.6); }
+        .btn-yes-9:active { transform: scale(0.97); }
+
+        /* === "ТАК" — Q10 (зоряно-синій) === */
+        .btn-yes-10 {
+            background: linear-gradient(135deg, #81d4fa, #01579b);
+            color: white;
+            box-shadow: 0 4px 20px rgba(1, 87, 155, 0.5);
+        }
+        .btn-yes-10:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 8px 30px rgba(1,87,155,0.7); }
+        .btn-yes-10:active { transform: scale(0.97); }
 
         /* === "НІ" — Q2 (locked, виглядає звичайно) === */
         .btn-no-locked {
@@ -381,18 +501,96 @@
             id: 1,
             text: 'Чи ти найкрасивіша у світі?',
             scene: 'scene-1',
-            noType: 'running',   // кнопка "Ні" тікає
+            noType: 'running',
             yesClass: 'btn-yes-1',
             noClass: 'btn-no-running',
+            characterFn: createCatSVG,
         },
         {
             id: 2,
             text: 'Чи я найкращий хлопець у Всесвіті?',
             scene: 'scene-2',
-            noType: 'locked',    // кнопка "Ні" трясеться, але не діє
+            noType: 'locked',
             yesClass: 'btn-yes-2',
             noClass: 'btn-no-locked',
-        }
+            characterFn: createRabbitSVG,
+            tooltipText: 'Не вийде! 😉',
+        },
+        {
+            id: 3,
+            text: 'Чи в тебе найгарніші очі?',
+            scene: 'scene-3',
+            noType: 'running',
+            yesClass: 'btn-yes-3',
+            noClass: 'btn-no-running',
+            characterFn: createWhiteCatSVG,
+        },
+        {
+            id: 4,
+            text: 'Чи мої жарти — найкумедніші?',
+            scene: 'scene-4',
+            noType: 'locked',
+            yesClass: 'btn-yes-4',
+            noClass: 'btn-no-locked',
+            characterFn: createBearMicSVG,
+            tooltipText: 'Ти ж знаєш відповідь! 😄',
+        },
+        {
+            id: 5,
+            text: 'Чи піца краща за салат?',
+            scene: 'scene-5',
+            noType: 'running',
+            yesClass: 'btn-yes-5',
+            noClass: 'btn-no-running',
+            characterFn: createBandanaCatSVG,
+        },
+        {
+            id: 6,
+            text: 'Чи я готую сніданки рівня шеф-кухаря?',
+            scene: 'scene-6',
+            noType: 'locked',
+            yesClass: 'btn-yes-6',
+            noClass: 'btn-no-locked',
+            characterFn: createChefBearSVG,
+            tooltipText: 'Звісно так! 👨‍🍳',
+        },
+        {
+            id: 7,
+            text: 'Чи ти моя єдина?',
+            scene: 'scene-7',
+            noType: 'running',
+            yesClass: 'btn-yes-7',
+            noClass: 'btn-no-running',
+            characterFn: createPinkRabbitSVG,
+        },
+        {
+            id: 8,
+            text: 'Чи я співаю не гірше за зірок?',
+            scene: 'scene-8',
+            noType: 'locked',
+            yesClass: 'btn-yes-8',
+            noClass: 'btn-no-locked',
+            characterFn: createPandaSVG,
+            tooltipText: 'Краще за зірок! ⭐',
+        },
+        {
+            id: 9,
+            text: 'Чи коти — найкращі тварини у світі?',
+            scene: 'scene-9',
+            noType: 'running',
+            yesClass: 'btn-yes-9',
+            noClass: 'btn-no-running',
+            characterFn: createThreeCatsSVG,
+        },
+        {
+            id: 10,
+            text: 'Чи будемо ми разом завжди?',
+            scene: 'scene-10',
+            noType: 'running',
+            yesClass: 'btn-yes-10',
+            noClass: 'btn-no-running',
+            characterFn: createTwoCatsSVG,
+        },
     ];
 
     // ============================================================
@@ -429,7 +627,7 @@
             `<div class="question-content" id="qContent">
                 <p class="question-text">${q.text}</p>
                 <div class="character-container" id="charContainer">
-                    ${q.id === 1 ? createCatSVG() : createRabbitSVG()}
+                    ${q.characterFn()}
                 </div>
                 <div class="buttons-container" id="btnContainer">
                     <button class="btn ${q.yesClass}" id="btnYes">Так 💕</button>
@@ -448,7 +646,7 @@
             if (q.noType === 'running') {
                 initRunningButton(btnNo, btnYes);
             } else {
-                initLockedButton(btnNo);
+                initLockedButton(btnNo, q.tooltipText);
             }
 
             btnYes.addEventListener('click', () => handleYesClick(index));
@@ -507,6 +705,122 @@
                 stars += `<div class="star" style="width:${size}px;height:${size}px;left:${left}%;top:${top}%;animation-delay:${dly}s;animation-duration:${dur}s"></div>`;
             }
             return stars + '<div class="planet"></div>';
+        }
+
+        // Q3: луг — кольорові пелюстки
+        if (q.id === 3) {
+            const cfg = [
+                {l:8, d:0.3,dur:7.2,c:'#ff8fab',s:10},{l:22,d:1.8,dur:9.0,c:'#ffd700',s:12},
+                {l:38,d:0.5,dur:6.8,c:'#66bb6a',s:9}, {l:55,d:2.4,dur:8.5,c:'#ff6b9d',s:11},
+                {l:70,d:0.9,dur:7.6,c:'#ffffff',s:8}, {l:85,d:1.4,dur:9.2,c:'#ff8fab',s:10},
+                {l:14,d:3.1,dur:8.0,c:'#ffd700',s:9}, {l:62,d:0.2,dur:7.1,c:'#66bb6a',s:12},
+            ];
+            return cfg.map(p =>
+                `<div class="petal" style="left:${p.l}%;width:${p.s}px;height:${p.s}px;border-radius:50%;background:${p.c};animation-delay:${p.d}s;animation-duration:${p.dur}s;"></div>`
+            ).join('');
+        }
+
+        // Q4: сцена — золоті зірки
+        if (q.id === 4) {
+            let out = '';
+            for (let i = 0; i < 45; i++) {
+                const sz  = (Math.random() * 2.5 + 1).toFixed(1);
+                const l   = (Math.random() * 98 + 1).toFixed(1);
+                const t   = (Math.random() * 95 + 1).toFixed(1);
+                const d   = (Math.random() * 4).toFixed(2);
+                const dur = (Math.random() * 2.5 + 2).toFixed(2);
+                out += `<div class="star" style="width:${sz}px;height:${sz}px;left:${l}%;top:${t}%;animation-delay:${d}s;animation-duration:${dur}s;background:#ffd700;"></div>`;
+            }
+            return out;
+        }
+
+        // Q5: піцерія — серця і зірочки
+        if (q.id === 5) {
+            let out = '';
+            const sym5 = ['💕','✨','💕','🍕','✨','💕','✨'];
+            for (let i = 0; i < 7; i++) {
+                const l   = (Math.random() * 85 + 5).toFixed(1);
+                const d   = (Math.random() * 5).toFixed(2);
+                const dur = (Math.random() * 3 + 8).toFixed(2);
+                const sz  = (Math.random() * 8 + 16).toFixed(0);
+                out += `<div class="bg-heart" style="left:${l}%;bottom:-5%;font-size:${sz}px;animation-delay:${d}s;animation-duration:${dur}s">${sym5[i]}</div>`;
+            }
+            return out;
+        }
+
+        // Q6: кухня — пара
+        if (q.id === 6) {
+            const cfg6 = [{l:25,d:0},{l:42,d:1.2},{l:58,d:0.6},{l:72,d:1.8},{l:35,d:2.4}];
+            return cfg6.map(p =>
+                `<div style="position:absolute;bottom:18%;left:${p.l}%;width:16px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);pointer-events:none;z-index:2;animation:steamRise 3.5s ease-out ${p.d}s infinite;"></div>`
+            ).join('');
+        }
+
+        // Q7: сад — серця
+        if (q.id === 7) {
+            let out = '';
+            for (let i = 0; i < 10; i++) {
+                const l   = (Math.random() * 88 + 5).toFixed(1);
+                const d   = (Math.random() * 6).toFixed(2);
+                const dur = (Math.random() * 3 + 7).toFixed(2);
+                const sz  = (Math.random() * 10 + 16).toFixed(0);
+                out += `<div class="bg-heart" style="left:${l}%;bottom:-5%;font-size:${sz}px;animation-delay:${d}s;animation-duration:${dur}s">💕</div>`;
+            }
+            return out;
+        }
+
+        // Q8: концерт — фіолетові зірки + ноти
+        if (q.id === 8) {
+            let out = '';
+            for (let i = 0; i < 40; i++) {
+                const sz  = (Math.random() * 2.5 + 1).toFixed(1);
+                const l   = (Math.random() * 98 + 1).toFixed(1);
+                const t   = (Math.random() * 95 + 1).toFixed(1);
+                const d   = (Math.random() * 4).toFixed(2);
+                const dur = (Math.random() * 2.5 + 2).toFixed(2);
+                out += `<div class="star" style="width:${sz}px;height:${sz}px;left:${l}%;top:${t}%;animation-delay:${d}s;animation-duration:${dur}s;background:#ce93d8;"></div>`;
+            }
+            for (let i = 0; i < 5; i++) {
+                const l   = (Math.random() * 85 + 5).toFixed(1);
+                const d   = (Math.random() * 4).toFixed(2);
+                const dur = (Math.random() * 2 + 5).toFixed(2);
+                out += `<div class="bg-note" style="left:${l}%;bottom:-5%;font-size:22px;color:#b39ddb;animation-delay:${d}s;animation-duration:${dur}s">♪</div>`;
+            }
+            return out;
+        }
+
+        // Q9: кото-кафе — лапки і серця
+        if (q.id === 9) {
+            let out = '';
+            const sym9 = ['🐾','💕','🐾','✨','🐾','💕','✨','🐾'];
+            for (let i = 0; i < 8; i++) {
+                const l   = (Math.random() * 85 + 5).toFixed(1);
+                const d   = (Math.random() * 5).toFixed(2);
+                const dur = (Math.random() * 3 + 7).toFixed(2);
+                const sz  = (Math.random() * 8 + 16).toFixed(0);
+                out += `<div class="bg-heart" style="left:${l}%;bottom:-5%;font-size:${sz}px;animation-delay:${d}s;animation-duration:${dur}s">${sym9[i]}</div>`;
+            }
+            return out;
+        }
+
+        // Q10: зоряне небо — зірки + серця
+        if (q.id === 10) {
+            let out = '';
+            for (let i = 0; i < 60; i++) {
+                const sz  = (Math.random() * 2.5 + 1).toFixed(1);
+                const l   = (Math.random() * 98 + 1).toFixed(1);
+                const t   = (Math.random() * 95 + 1).toFixed(1);
+                const d   = (Math.random() * 4).toFixed(2);
+                const dur = (Math.random() * 2.5 + 2).toFixed(2);
+                out += `<div class="star" style="width:${sz}px;height:${sz}px;left:${l}%;top:${t}%;animation-delay:${d}s;animation-duration:${dur}s;"></div>`;
+            }
+            for (let i = 0; i < 5; i++) {
+                const l   = (Math.random() * 80 + 10).toFixed(1);
+                const d   = (Math.random() * 6).toFixed(2);
+                const dur = (Math.random() * 3 + 8).toFixed(2);
+                out += `<div class="bg-heart" style="left:${l}%;bottom:-5%;font-size:20px;animation-delay:${d}s;animation-duration:${dur}s">💕</div>`;
+            }
+            return out;
         }
 
         return '';
@@ -619,21 +933,425 @@
     }
 
     // ============================================================
+    // SVG БІЛОГО КОТИКА (Q3)
+    // ============================================================
+    function createWhiteCatSVG() {
+        return `
+        <svg class="char-headwobble" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="148" rx="52" ry="40" fill="#f4f4f4"/>
+            <circle cx="100" cy="95" r="55" fill="#f8f8f8"/>
+            <polygon points="55,55 44,14 78,45" fill="#f0f0f0"/>
+            <polygon points="145,55 156,14 122,45" fill="#f0f0f0"/>
+            <polygon points="57,52 49,22 76,46" fill="#ffc0d0"/>
+            <polygon points="143,52 151,22 124,46" fill="#ffc0d0"/>
+            <ellipse cx="71" cy="109" rx="14" ry="9" fill="#ffb3c6" opacity="0.5"/>
+            <ellipse cx="129" cy="109" rx="14" ry="9" fill="#ffb3c6" opacity="0.5"/>
+            <!-- Ліве oko r=16 -->
+            <circle class="eye" id="eye-left" cx="82" cy="88" r="16" fill="white"/>
+            <circle cx="82" cy="88" r="10" fill="#43a047"/>
+            <circle class="pupil" id="pupil-left" cx="82" cy="88" r="6" fill="#1b2e1c"/>
+            <circle cx="85" cy="84" r="3" fill="white" opacity="0.8"/>
+            <!-- Праве oko r=16 -->
+            <circle class="eye" id="eye-right" cx="118" cy="88" r="16" fill="white"/>
+            <circle cx="118" cy="88" r="10" fill="#43a047"/>
+            <circle class="pupil" id="pupil-right" cx="118" cy="88" r="6" fill="#1b2e1c"/>
+            <circle cx="121" cy="84" r="3" fill="white" opacity="0.8"/>
+            <ellipse cx="100" cy="104" rx="5" ry="3.5" fill="#ff8fab"/>
+            <path d="M93 111 Q100 116 107 111" stroke="#ff8fab" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <line x1="58" y1="103" x2="87" y2="107" stroke="#bbb" stroke-width="1.5" opacity="0.7"/>
+            <line x1="58" y1="110" x2="87" y2="109" stroke="#bbb" stroke-width="1.5" opacity="0.7"/>
+            <line x1="113" y1="107" x2="142" y2="103" stroke="#bbb" stroke-width="1.5" opacity="0.7"/>
+            <line x1="113" y1="109" x2="142" y2="110" stroke="#bbb" stroke-width="1.5" opacity="0.7"/>
+            <!-- Квітка на голові -->
+            <ellipse cx="90" cy="43" rx="7" ry="5" fill="#ff8fab" transform="rotate(-30 90 43)"/>
+            <ellipse cx="110" cy="43" rx="7" ry="5" fill="#ff8fab" transform="rotate(30 110 43)"/>
+            <ellipse cx="95" cy="34" rx="7" ry="5" fill="#ff6b9d" transform="rotate(-10 95 34)"/>
+            <ellipse cx="105" cy="34" rx="7" ry="5" fill="#ff6b9d" transform="rotate(10 105 34)"/>
+            <circle cx="100" cy="40" r="6" fill="#ffd700"/>
+            <path d="M148 162 Q176 155 171 176 Q166 191 150 183"
+                  stroke="#ececec" stroke-width="12" fill="none" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // SVG ВЕДМЕДЯ З МІКРОФОНОМ (Q4)
+    // ============================================================
+    function createBearMicSVG() {
+        return `
+        <svg class="char-sway" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="152" rx="50" ry="37" fill="#e8892a"/>
+            <ellipse cx="100" cy="158" rx="32" ry="24" fill="#f5b86e"/>
+            <circle cx="100" cy="94" r="52" fill="#e8892a"/>
+            <circle cx="56" cy="53" r="17" fill="#e8892a"/>
+            <circle cx="56" cy="53" r="11" fill="#f5b86e"/>
+            <circle cx="144" cy="53" r="17" fill="#e8892a"/>
+            <circle cx="144" cy="53" r="11" fill="#f5b86e"/>
+            <ellipse cx="100" cy="107" rx="22" ry="15" fill="#f5b86e"/>
+            <ellipse cx="73" cy="103" rx="12" ry="8" fill="#c45a18" opacity="0.28"/>
+            <ellipse cx="127" cy="103" rx="12" ry="8" fill="#c45a18" opacity="0.28"/>
+            <!-- Ліве oko r=14 -->
+            <circle class="eye" id="eye-left" cx="83" cy="87" r="14" fill="white"/>
+            <circle cx="83" cy="87" r="9" fill="#3a1f0a"/>
+            <circle class="pupil" id="pupil-left" cx="83" cy="87" r="5.5" fill="#0d0806"/>
+            <circle cx="86" cy="83" r="2.5" fill="white" opacity="0.8"/>
+            <!-- Праве oko r=14 -->
+            <circle class="eye" id="eye-right" cx="117" cy="87" r="14" fill="white"/>
+            <circle cx="117" cy="87" r="9" fill="#3a1f0a"/>
+            <circle class="pupil" id="pupil-right" cx="117" cy="87" r="5.5" fill="#0d0806"/>
+            <circle cx="120" cy="83" r="2.5" fill="white" opacity="0.8"/>
+            <ellipse cx="100" cy="105" rx="6" ry="4" fill="#4a200a"/>
+            <path d="M89 113 Q100 124 111 113" stroke="#4a200a" stroke-width="2.5"
+                  fill="#d4553a" stroke-linecap="round"/>
+            <!-- Мікрофон -->
+            <rect x="44" y="149" width="9" height="25" rx="3" fill="#777"
+                  transform="rotate(-22 48 161)"/>
+            <ellipse cx="41" cy="147" rx="9" ry="10" fill="#222"
+                  transform="rotate(-22 41 147)"/>
+            <ellipse cx="41" cy="147" rx="6" ry="7" fill="#555" opacity="0.45"
+                  transform="rotate(-22 41 147)"/>
+            <!-- Зірка -->
+            <polygon points="152,143 155,152 164,152 157,158 160,167 152,162 144,167 147,158 140,152 149,152"
+                     fill="#ffd700"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // SVG КОТА У БАНДАНІ (Q5)
+    // ============================================================
+    function createBandanaCatSVG() {
+        return `
+        <svg class="char-headwobble" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="150" rx="50" ry="38" fill="#ffd54f"/>
+            <circle cx="100" cy="96" r="54" fill="#ffd54f"/>
+            <polygon points="56,56 45,15 79,46" fill="#ffd54f"/>
+            <polygon points="144,56 155,15 121,46" fill="#ffd54f"/>
+            <polygon points="58,53 50,23 77,47" fill="#ffb74d"/>
+            <polygon points="142,53 150,23 123,47" fill="#ffb74d"/>
+            <!-- Бандана -->
+            <path d="M50 80 Q100 60 150 80 Q140 97 100 92 Q60 97 50 80Z" fill="#e53935" opacity="0.93"/>
+            <path d="M50 80 Q100 63 150 80" stroke="#b71c1c" stroke-width="1.5" fill="none"/>
+            <ellipse cx="153" cy="84" rx="10" ry="7" fill="#e53935" transform="rotate(15 153 84)"/>
+            <path d="M159 79 Q170 71 163 87" stroke="#b71c1c" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="72" cy="112" rx="14" ry="9" fill="#ffb300" opacity="0.42"/>
+            <ellipse cx="128" cy="112" rx="14" ry="9" fill="#ffb300" opacity="0.42"/>
+            <!-- Ліве oko r=15 -->
+            <circle class="eye" id="eye-left" cx="83" cy="100" r="15" fill="white"/>
+            <circle cx="83" cy="100" r="10" fill="#5d4037"/>
+            <circle class="pupil" id="pupil-left" cx="83" cy="100" r="6" fill="#1a0d00"/>
+            <circle cx="86" cy="96" r="3" fill="white" opacity="0.8"/>
+            <!-- Праве oko r=15 -->
+            <circle class="eye" id="eye-right" cx="117" cy="100" r="15" fill="white"/>
+            <circle cx="117" cy="100" r="10" fill="#5d4037"/>
+            <circle class="pupil" id="pupil-right" cx="117" cy="100" r="6" fill="#1a0d00"/>
+            <circle cx="120" cy="96" r="3" fill="white" opacity="0.8"/>
+            <ellipse cx="100" cy="116" rx="5" ry="3.5" fill="#e65100"/>
+            <path d="M93 123 Q100 128 107 123" stroke="#e65100" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <line x1="58" y1="114" x2="87" y2="118" stroke="#b8860b" stroke-width="1.5" opacity="0.5"/>
+            <line x1="58" y1="121" x2="87" y2="120" stroke="#b8860b" stroke-width="1.5" opacity="0.5"/>
+            <line x1="113" y1="118" x2="142" y2="114" stroke="#b8860b" stroke-width="1.5" opacity="0.5"/>
+            <line x1="113" y1="120" x2="142" y2="121" stroke="#b8860b" stroke-width="1.5" opacity="0.5"/>
+            <!-- Піца -->
+            <polygon points="152,145 172,178 132,178" fill="#ff9800"/>
+            <polygon points="152,145 172,178 132,178" fill="none" stroke="#e65100" stroke-width="1.5"/>
+            <circle cx="152" cy="165" r="4" fill="#e53935"/>
+            <circle cx="144" cy="172" r="3" fill="#e53935"/>
+            <circle cx="161" cy="171" r="3" fill="#e53935"/>
+            <ellipse cx="152" cy="170" rx="8" ry="3" fill="#fdd835" opacity="0.6"/>
+            <path d="M148 164 Q176 157 171 178 Q166 193 150 185"
+                  stroke="#ffd54f" stroke-width="12" fill="none" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // SVG ВЕДМЕДЯ-ШЕФА (Q6)
+    // ============================================================
+    function createChefBearSVG() {
+        return `
+        <svg class="char-nod" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="154" rx="48" ry="36" fill="#8d5524"/>
+            <ellipse cx="100" cy="162" rx="30" ry="22" fill="#f5f5f5" opacity="0.92"/>
+            <circle cx="100" cy="98" r="50" fill="#8d5524"/>
+            <circle cx="57" cy="58" r="15" fill="#8d5524"/>
+            <circle cx="57" cy="58" r="9"  fill="#a0714f"/>
+            <circle cx="143" cy="58" r="15" fill="#8d5524"/>
+            <circle cx="143" cy="58" r="9"  fill="#a0714f"/>
+            <ellipse cx="100" cy="110" rx="21" ry="14" fill="#a0714f"/>
+            <ellipse cx="74" cy="106" rx="11" ry="7" fill="#6a3c18" opacity="0.28"/>
+            <ellipse cx="126" cy="106" rx="11" ry="7" fill="#6a3c18" opacity="0.28"/>
+            <!-- Ліве oko r=14 -->
+            <circle class="eye" id="eye-left" cx="84" cy="91" r="14" fill="white"/>
+            <circle cx="84" cy="91" r="9"  fill="#3a2010"/>
+            <circle class="pupil" id="pupil-left" cx="84" cy="91" r="5.5" fill="#0d0806"/>
+            <circle cx="87" cy="87" r="2.5" fill="white" opacity="0.8"/>
+            <!-- Праве oko r=14 -->
+            <circle class="eye" id="eye-right" cx="116" cy="91" r="14" fill="white"/>
+            <circle cx="116" cy="91" r="9"  fill="#3a2010"/>
+            <circle class="pupil" id="pupil-right" cx="116" cy="91" r="5.5" fill="#0d0806"/>
+            <circle cx="119" cy="87" r="2.5" fill="white" opacity="0.8"/>
+            <ellipse cx="100" cy="108" rx="6" ry="4" fill="#4a200a"/>
+            <path d="M90 116 Q100 124 110 116" stroke="#4a200a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Кухарська шапка -->
+            <rect x="67" y="50" width="66" height="11" rx="5" fill="white"/>
+            <rect x="77" y="12" width="46" height="42" rx="12" fill="white"/>
+            <path d="M82 14 Q100 30 82 48" stroke="#e0e0e0" stroke-width="1.5" fill="none"/>
+            <path d="M100 12 Q118 28 100 48" stroke="#e0e0e0" stroke-width="1.5" fill="none"/>
+            <path d="M118 14 Q100 30 118 48" stroke="#e0e0e0" stroke-width="1.5" fill="none"/>
+            <!-- Ополоник -->
+            <circle cx="47" cy="153" r="9" fill="#90caf9" stroke="#64b5f6" stroke-width="2"/>
+            <rect x="51" y="151" width="22" height="5" rx="2.5" fill="#90caf9"
+                  transform="rotate(28 51 153)"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // SVG РОЖЕВОГО ЗАЙЧИКА (Q7)
+    // ============================================================
+    function createPinkRabbitSVG() {
+        return `
+        <svg class="char-float" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="152" rx="46" ry="36" fill="#f48fb1"/>
+            <circle cx="100" cy="98" r="50" fill="#f48fb1"/>
+            <!-- Вушка -->
+            <ellipse cx="75" cy="38" rx="13" ry="32" fill="#f48fb1" transform="rotate(-8 75 38)"/>
+            <ellipse cx="125" cy="38" rx="13" ry="32" fill="#f48fb1" transform="rotate(8 125 38)"/>
+            <ellipse cx="75" cy="38" rx="8"  ry="24" fill="#f8bbd9" opacity="0.7" transform="rotate(-8 75 38)"/>
+            <ellipse cx="125" cy="38" rx="8"  ry="24" fill="#f8bbd9" opacity="0.7" transform="rotate(8 125 38)"/>
+            <ellipse cx="74" cy="110" rx="13" ry="8" fill="#e91e8c" opacity="0.32"/>
+            <ellipse cx="126" cy="110" rx="13" ry="8" fill="#e91e8c" opacity="0.32"/>
+            <!-- Ліве oko r=15 -->
+            <circle class="eye" id="eye-left" cx="85" cy="92" r="15" fill="white"/>
+            <circle cx="85" cy="92" r="9"  fill="#880e4f"/>
+            <circle class="pupil" id="pupil-left" cx="85" cy="92" r="5.5" fill="#1a0010"/>
+            <circle cx="88" cy="88" r="2.5" fill="white" opacity="0.8"/>
+            <!-- Праве oko r=15 -->
+            <circle class="eye" id="eye-right" cx="115" cy="92" r="15" fill="white"/>
+            <circle cx="115" cy="92" r="9"  fill="#880e4f"/>
+            <circle class="pupil" id="pupil-right" cx="115" cy="92" r="5.5" fill="#1a0010"/>
+            <circle cx="118" cy="88" r="2.5" fill="white" opacity="0.8"/>
+            <ellipse cx="100" cy="108" rx="5" ry="3.5" fill="#e91e8c"/>
+            <path d="M93 115 Q100 121 107 115" stroke="#e91e8c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Серце в лапках -->
+            <path d="M100 170 C100 170 82 156 82 146 C82 139 100 136 100 146
+                     C100 136 118 139 118 146 C118 156 100 170 100 170Z"
+                  fill="#e91e8c" opacity="0.9"/>
+            <!-- Маленькі серця -->
+            <path d="M48 140 C48 140 43 135 43 131 C43 128 48 127 48 131
+                     C48 127 53 128 53 131 C53 135 48 140 48 140Z" fill="#e91e8c" opacity="0.55"/>
+            <path d="M155 135 C155 135 150 130 150 126 C150 123 155 122 155 126
+                     C155 122 160 123 160 126 C160 130 155 135 155 135Z" fill="#e91e8c" opacity="0.55"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // SVG ПАНДИ (Q8)
+    // ============================================================
+    function createPandaSVG() {
+        return `
+        <svg class="char-panda" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="152" rx="50" ry="38" fill="white"/>
+            <!-- Чорні плями тіла -->
+            <ellipse cx="68"  cy="148" rx="24" ry="22" fill="#1a1a1a"/>
+            <ellipse cx="132" cy="148" rx="24" ry="22" fill="#1a1a1a"/>
+            <circle cx="100" cy="96" r="52" fill="white"/>
+            <!-- Вушка -->
+            <circle cx="58"  cy="55" r="19" fill="#1a1a1a"/>
+            <circle cx="142" cy="55" r="19" fill="#1a1a1a"/>
+            <!-- Плями навколо очей -->
+            <ellipse cx="83"  cy="91" rx="20" ry="18" fill="#1a1a1a"/>
+            <ellipse cx="117" cy="91" rx="20" ry="18" fill="#1a1a1a"/>
+            <!-- Морда -->
+            <ellipse cx="100" cy="110" rx="22" ry="15" fill="#f0f0f0"/>
+            <!-- Ліве oko r=12 -->
+            <circle class="eye" id="eye-left" cx="83" cy="88" r="12" fill="white"/>
+            <circle cx="83" cy="88" r="7"  fill="#1a1a1a"/>
+            <circle class="pupil" id="pupil-left" cx="83" cy="88" r="4" fill="#050505"/>
+            <circle cx="86" cy="84" r="2.5" fill="white" opacity="0.9"/>
+            <!-- Праве oko r=12 -->
+            <circle class="eye" id="eye-right" cx="117" cy="88" r="12" fill="white"/>
+            <circle cx="117" cy="88" r="7"  fill="#1a1a1a"/>
+            <circle class="pupil" id="pupil-right" cx="117" cy="88" r="4" fill="#050505"/>
+            <circle cx="120" cy="84" r="2.5" fill="white" opacity="0.9"/>
+            <ellipse cx="100" cy="108" rx="5" ry="3.5" fill="#333"/>
+            <!-- Рот відкритий (співає) -->
+            <path d="M90 116 Q100 126 110 116" stroke="#333" stroke-width="2.5"
+                  fill="#ffcdd2" stroke-linecap="round"/>
+            <!-- Мікрофон (права лапа) -->
+            <rect x="140" y="148" width="9" height="25" rx="3" fill="#9e9e9e"
+                  transform="rotate(20 144 160)"/>
+            <ellipse cx="148" cy="146" rx="9" ry="10" fill="#333"
+                  transform="rotate(20 148 146)"/>
+            <ellipse cx="148" cy="146" rx="6" ry="7" fill="#555" opacity="0.45"
+                  transform="rotate(20 148 146)"/>
+            <!-- Нотки -->
+            <path d="M32 82 L32 72 L40 70 L40 80 Z" fill="#b39ddb" opacity="0.75"/>
+            <circle cx="30" cy="82" r="3.5" fill="#b39ddb" opacity="0.75"/>
+            <path d="M158 76 L158 68 L164 66 L164 74 Z" fill="#b39ddb" opacity="0.65"/>
+            <circle cx="156" cy="76" r="3" fill="#b39ddb" opacity="0.65"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // SVG ТРЬОХ КОТИКІВ (Q9) — 6 пар очей
+    // ============================================================
+    function createThreeCatsSVG() {
+        return `
+        <svg class="char-nod" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- === Лівий котик (помаранчевий) === -->
+            <ellipse cx="38" cy="165" rx="26" ry="18" fill="#ffb74d"/>
+            <circle  cx="38" cy="135" r="24" fill="#ffb74d"/>
+            <polygon points="20,117 14,98 32,115"  fill="#ffb74d"/>
+            <polygon points="56,117 62,98  44,115"  fill="#ffb74d"/>
+            <polygon points="21,115 16,100 31,114" fill="#ff8f00"/>
+            <polygon points="55,115 60,100 45,114" fill="#ff8f00"/>
+            <ellipse cx="29" cy="139" rx="7" ry="4.5" fill="#ff8f00" opacity="0.38"/>
+            <ellipse cx="47" cy="139" rx="7" ry="4.5" fill="#ff8f00" opacity="0.38"/>
+            <circle class="eye" id="eye-cat1-left"     cx="30" cy="129" r="7"   fill="white"/>
+            <circle                                     cx="30" cy="129" r="4.5" fill="#5d4037"/>
+            <circle class="pupil" id="pupil-cat1-left"  cx="30" cy="129" r="2.5" fill="#1a0800"/>
+            <circle cx="32" cy="127" r="1.2" fill="white" opacity="0.8"/>
+            <circle class="eye" id="eye-cat1-right"    cx="46" cy="129" r="7"   fill="white"/>
+            <circle                                     cx="46" cy="129" r="4.5" fill="#5d4037"/>
+            <circle class="pupil" id="pupil-cat1-right" cx="46" cy="129" r="2.5" fill="#1a0800"/>
+            <circle cx="48" cy="127" r="1.2" fill="white" opacity="0.8"/>
+            <ellipse cx="38" cy="138" rx="3" ry="2" fill="#e65100"/>
+            <path d="M34 142 Q38 145 42 142" stroke="#e65100" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+            <!-- === Центральний котик (рожевий, бант) === -->
+            <ellipse cx="100" cy="172" rx="32" ry="22" fill="#f48fb1"/>
+            <circle  cx="100" cy="130" r="30" fill="#f48fb1"/>
+            <polygon points="80,112  73,88  94,110" fill="#f48fb1"/>
+            <polygon points="120,112 127,88 106,110" fill="#f48fb1"/>
+            <polygon points="81,110  75,90  93,109" fill="#ff80ab"/>
+            <polygon points="119,110 125,90 107,109" fill="#ff80ab"/>
+            <polygon points="100,94 87,85 100,92"  fill="#ff4081"/>
+            <polygon points="100,94 113,85 100,92" fill="#ff4081"/>
+            <circle cx="100" cy="91" r="4.5" fill="#c2185b"/>
+            <ellipse cx="86"  cy="136" rx="9" ry="5.5" fill="#e91e8c" opacity="0.32"/>
+            <ellipse cx="114" cy="136" rx="9" ry="5.5" fill="#e91e8c" opacity="0.32"/>
+            <circle class="eye" id="eye-cat2-left"     cx="91" cy="124" r="10"  fill="white"/>
+            <circle                                     cx="91" cy="124" r="6.5" fill="#880e4f"/>
+            <circle class="pupil" id="pupil-cat2-left"  cx="91" cy="124" r="3.5" fill="#1a0010"/>
+            <circle cx="93" cy="121" r="1.8" fill="white" opacity="0.8"/>
+            <circle class="eye" id="eye-cat2-right"    cx="109" cy="124" r="10"  fill="white"/>
+            <circle                                     cx="109" cy="124" r="6.5" fill="#880e4f"/>
+            <circle class="pupil" id="pupil-cat2-right" cx="109" cy="124" r="3.5" fill="#1a0010"/>
+            <circle cx="111" cy="121" r="1.8" fill="white" opacity="0.8"/>
+            <ellipse cx="100" cy="133" rx="4" ry="2.5" fill="#c2185b"/>
+            <path d="M94 138 Q100 143 106 138" stroke="#c2185b" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+            <!-- === Правий котик (сірий) === -->
+            <ellipse cx="162" cy="165" rx="26" ry="18" fill="#b0bec5"/>
+            <circle  cx="162" cy="135" r="24" fill="#b0bec5"/>
+            <polygon points="144,117 138,98  156,115" fill="#b0bec5"/>
+            <polygon points="180,117 186,98  168,115" fill="#b0bec5"/>
+            <polygon points="145,115 140,100 155,114" fill="#90a4ae"/>
+            <polygon points="179,115 184,100 169,114" fill="#90a4ae"/>
+            <ellipse cx="153" cy="139" rx="7" ry="4.5" fill="#90a4ae" opacity="0.38"/>
+            <ellipse cx="171" cy="139" rx="7" ry="4.5" fill="#90a4ae" opacity="0.38"/>
+            <circle class="eye" id="eye-cat3-left"     cx="154" cy="129" r="7"   fill="white"/>
+            <circle                                     cx="154" cy="129" r="4.5" fill="#37474f"/>
+            <circle class="pupil" id="pupil-cat3-left"  cx="154" cy="129" r="2.5" fill="#0d1417"/>
+            <circle cx="156" cy="127" r="1.2" fill="white" opacity="0.8"/>
+            <circle class="eye" id="eye-cat3-right"    cx="170" cy="129" r="7"   fill="white"/>
+            <circle                                     cx="170" cy="129" r="4.5" fill="#37474f"/>
+            <circle class="pupil" id="pupil-cat3-right" cx="170" cy="129" r="2.5" fill="#0d1417"/>
+            <circle cx="172" cy="127" r="1.2" fill="white" opacity="0.8"/>
+            <ellipse cx="162" cy="138" rx="3" ry="2" fill="#546e7a"/>
+            <path d="M158 142 Q162 145 166 142" stroke="#546e7a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // ============================================================
+    // SVG ДВОХ КОТИКІВ (Q10) — 4 пари очей
+    // ============================================================
+    function createTwoCatsSVG() {
+        return `
+        <svg class="char-float" id="character" width="200" height="200"
+             viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Зірочки -->
+            <circle cx="18"  cy="30"  r="2"   fill="white" opacity="0.7"/>
+            <circle cx="185" cy="22"  r="2"   fill="white" opacity="0.7"/>
+            <circle cx="100" cy="12"  r="2.5" fill="white" opacity="0.8"/>
+            <circle cx="30"  cy="80"  r="1.5" fill="white" opacity="0.5"/>
+            <circle cx="175" cy="75"  r="1.5" fill="white" opacity="0.5"/>
+            <circle cx="10"  cy="130" r="1.5" fill="white" opacity="0.4"/>
+            <circle cx="190" cy="120" r="1.5" fill="white" opacity="0.4"/>
+
+            <!-- === Рожевий котик (лівий ↩Q1) === -->
+            <ellipse cx="65" cy="164" rx="36" ry="26" fill="#ffb3c6"/>
+            <circle  cx="65" cy="118" r="40" fill="#ffb3c6"/>
+            <polygon points="41,100 33,72 57,98"  fill="#ffb3c6"/>
+            <polygon points="89,100 97,72 73,98"  fill="#ffb3c6"/>
+            <polygon points="43,98  36,74 55,97"  fill="#ff8fab"/>
+            <polygon points="87,98  94,74 75,97"  fill="#ff8fab"/>
+            <polygon points="65,82 53,73 65,80" fill="#ff6b9d"/>
+            <polygon points="65,82 77,73 65,80" fill="#ff6b9d"/>
+            <circle cx="65" cy="79" r="5" fill="#ff4081"/>
+            <ellipse cx="50" cy="124" rx="10" ry="6" fill="#ff8fab" opacity="0.5"/>
+            <ellipse cx="80" cy="124" rx="10" ry="6" fill="#ff8fab" opacity="0.5"/>
+            <circle class="eye" id="eye-pink-left"     cx="56" cy="112" r="13" fill="white"/>
+            <circle                                     cx="56" cy="112" r="8"  fill="#7b4a9e"/>
+            <circle class="pupil" id="pupil-pink-left"  cx="56" cy="112" r="5"  fill="#1a0a2e"/>
+            <circle cx="59" cy="108" r="2.5" fill="white" opacity="0.8"/>
+            <circle class="eye" id="eye-pink-right"    cx="74" cy="112" r="13" fill="white"/>
+            <circle                                     cx="74" cy="112" r="8"  fill="#7b4a9e"/>
+            <circle class="pupil" id="pupil-pink-right" cx="74" cy="112" r="5"  fill="#1a0a2e"/>
+            <circle cx="77" cy="108" r="2.5" fill="white" opacity="0.8"/>
+            <ellipse cx="65" cy="126" rx="4.5" ry="3" fill="#ff6b9d"/>
+            <path d="M58 132 Q65 137 72 132" stroke="#ff6b9d" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M97 174 Q112 168 108 184 Q104 194 93 188"
+                  stroke="#ffb3c6" stroke-width="9" fill="none" stroke-linecap="round"/>
+
+            <!-- Серденько між ними -->
+            <path d="M100 150 C100 150 94 143 94 138 C94 134 100 132 100 138
+                     C100 132 106 134 106 138 C106 143 100 150 100 150Z"
+                  fill="#ff6b9d" opacity="0.85"/>
+
+            <!-- === Блакитний котик (правий ↩Q2) === -->
+            <ellipse cx="135" cy="164" rx="36" ry="26" fill="#a8d8f0"/>
+            <circle  cx="135" cy="118" r="40" fill="#a8d8f0"/>
+            <polygon points="111,100 103,72 127,98"  fill="#a8d8f0"/>
+            <polygon points="159,100 167,72 143,98"  fill="#a8d8f0"/>
+            <polygon points="113,98  106,74 125,97"  fill="#7ac0e8"/>
+            <polygon points="157,98  164,74 145,97"  fill="#7ac0e8"/>
+            <ellipse cx="120" cy="124" rx="10" ry="6" fill="#89c4e1" opacity="0.42"/>
+            <ellipse cx="150" cy="124" rx="10" ry="6" fill="#89c4e1" opacity="0.42"/>
+            <circle class="eye" id="eye-blue-left"     cx="126" cy="112" r="13" fill="white"/>
+            <circle                                     cx="126" cy="112" r="8"  fill="#2a6fa8"/>
+            <circle class="pupil" id="pupil-blue-left"  cx="126" cy="112" r="5"  fill="#0d1b2e"/>
+            <circle cx="129" cy="108" r="2.5" fill="white" opacity="0.8"/>
+            <circle class="eye" id="eye-blue-right"    cx="144" cy="112" r="13" fill="white"/>
+            <circle                                     cx="144" cy="112" r="8"  fill="#2a6fa8"/>
+            <circle class="pupil" id="pupil-blue-right" cx="144" cy="112" r="5"  fill="#0d1b2e"/>
+            <circle cx="147" cy="108" r="2.5" fill="white" opacity="0.8"/>
+            <ellipse cx="135" cy="126" rx="4.5" ry="3" fill="#7ac0e8"/>
+            <path d="M128 132 Q135 137 142 132" stroke="#5aa8d0" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M103 174 Q88 168 92 184 Q96 194 107 188"
+                  stroke="#a8d8f0" stroke-width="9" fill="none" stroke-linecap="round"/>
+        </svg>`;
+    }
+
+    // ============================================================
     // ВІДСТЕЖЕННЯ ОЧЕЙ ЗА МИШКОЮ / ПАЛЬЦЕМ
     // ============================================================
     function setupEyeTracking() {
-        const leftPupil  = document.getElementById('pupil-left');
-        const rightPupil = document.getElementById('pupil-right');
-        const leftEye    = document.getElementById('eye-left');
-        const rightEye   = document.getElementById('eye-right');
+        const pupils = document.querySelectorAll('.pupil');
+        if (!pupils.length) return;
 
-        if (!leftPupil || !rightPupil) return;
-
-        // maxOffset = 30% від радіуса ока (Q1: r=16 → 4.8, Q2: r=15 → 4.5)
-        eyeElements = [
-            { pupil: leftPupil,  eye: leftEye,  maxOffset: 4.8 },
-            { pupil: rightPupil, eye: rightEye, maxOffset: 4.5 },
-        ];
+        eyeElements = Array.from(pupils).map(pupil => {
+            const eye = document.getElementById(pupil.id.replace('pupil', 'eye'));
+            if (!eye) return null;
+            const r = parseFloat(eye.getAttribute('r') || '16');
+            return { pupil, eye, maxOffset: r * 0.3 };
+        }).filter(Boolean);
 
         document.addEventListener('mousemove', onGlobalMouseMove);
         document.addEventListener('touchmove', onGlobalTouchMove, { passive: true });
@@ -749,11 +1467,11 @@
     // ============================================================
     // LOCKED КНОПКА "НІ" (Q2)
     // ============================================================
-    function initLockedButton(btn) {
+    function initLockedButton(btn, tooltipText = 'Не вийде! 😉') {
         // Додаємо тултіп всередину кнопки
         const tooltip = document.createElement('div');
         tooltip.className = 'no-tooltip';
-        tooltip.textContent = 'Не вийде! 😉';
+        tooltip.textContent = tooltipText;
         btn.appendChild(tooltip);
 
         const onTrigger = (e) => {
@@ -788,7 +1506,7 @@
             if (mouth) mouth.setAttribute('d', 'M88 110 Q100 122 112 110');
             // Зупиняємо анімацію дихання
             if (character) character.style.animation = 'none';
-        } else {
+        } else if (index === 1) {
             // Кролик підморгує — сплющуємо ліве oko
             const lEye   = document.getElementById('eye-left');
             const lPupil = document.getElementById('pupil-left');
@@ -797,6 +1515,9 @@
                 lEye.setAttribute('cy', '89');
             }
             if (lPupil) lPupil.style.display = 'none';
+        } else {
+            // Q3-Q10: зупиняємо анімацію персонажа
+            if (character) character.style.animation = 'none';
         }
 
         // Затримка 800мс щоб гравець побачив реакцію, потім перехід
@@ -836,22 +1557,35 @@
         const app = document.getElementById('app');
         app.className = 'scene-final';
 
-        // Генеруємо 14 серденьок з різними позиціями і затримками
-        let hearts = '';
-        for (let i = 0; i < 14; i++) {
-            const left = (Math.random() * 88 + 5).toFixed(1);
-            const dly  = (Math.random() * 6).toFixed(2);
-            const dur  = (Math.random() * 4 + 6).toFixed(2);
-            const size = (Math.random() * 16 + 18).toFixed(0);
-            hearts += `<div class="heart" style="left:${left}%;bottom:-5%;font-size:${size}px;animation-delay:${dly}s;animation-duration:${dur}s">💕</div>`;
+        // Феєрверки
+        const fwColors = ['#ff6b9d','#ffd700','#6bc5ff','#b39ddb','#ff8fab','#66bb6a'];
+        let fireworks = '';
+        for (let i = 0; i < 12; i++) {
+            const l   = (Math.random() * 80 + 10).toFixed(1);
+            const t   = (Math.random() * 60 + 5).toFixed(1);
+            const sz  = (Math.random() * 40 + 20).toFixed(0);
+            const d   = (Math.random() * 3).toFixed(2);
+            const dur = (Math.random() * 1 + 1.5).toFixed(2);
+            const c   = fwColors[i % fwColors.length];
+            fireworks += `<div class="firework" style="left:${l}%;top:${t}%;width:${sz}px;height:${sz}px;background:radial-gradient(circle,${c},transparent);animation-delay:${d}s;animation-duration:${dur}s;"></div>`;
         }
 
-        app.innerHTML = hearts + `
+        // Серця
+        let hearts = '';
+        for (let i = 0; i < 16; i++) {
+            const l   = (Math.random() * 88 + 5).toFixed(1);
+            const d   = (Math.random() * 7).toFixed(2);
+            const dur = (Math.random() * 4 + 6).toFixed(2);
+            const sz  = (Math.random() * 16 + 18).toFixed(0);
+            hearts += `<div class="heart" style="left:${l}%;bottom:-5%;font-size:${sz}px;animation-delay:${d}s;animation-duration:${dur}s">💕</div>`;
+        }
+
+        app.innerHTML = fireworks + hearts + `
             <div class="final-content">
-                <div style="font-size:60px;line-height:1">🎉</div>
-                <h1 class="final-title">Демо завершено!</h1>
-                <p class="final-subtitle">Тут буде ще 8 питань.<br>Скоро&hellip;</p>
-                <button class="btn btn-restart" id="btnRestart">Почати знову 💕</button>
+                <div style="font-size:64px;line-height:1">🎉</div>
+                <h1 class="final-title">Так на всі питання!</h1>
+                <p class="final-subtitle">Ти найкраща,<br>і ми разом назавжди 💕</p>
+                <button class="btn btn-restart" id="btnRestart">Ще раз 💕</button>
             </div>`;
 
         const btnR = document.getElementById('btnRestart');
